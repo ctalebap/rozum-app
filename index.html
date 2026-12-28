@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rozum: voice notes for meditation</title>
+<meta name="description" content="Rozum listens while you meditate and writes down the thoughts you say aloud, in English or Ukrainian, on your Android phone.">
+<meta name="theme-color" content="#8d9e8e">
+<link rel="canonical" href="https://ctalebap.github.io/rozum-app/">
+<link rel="alternate" hreflang="en" href="https://ctalebap.github.io/rozum-app/">
+<link rel="alternate" hreflang="uk" href="https://ctalebap.github.io/rozum-app/uk/">
+<link rel="alternate" hreflang="x-default" href="https://ctalebap.github.io/rozum-app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rozum: voice notes for meditation">
+<meta property="og:description" content="Rozum listens while you meditate and writes down the thoughts you say aloud, in English or Ukrainian, on your Android phone.">
+<meta property="og:url" content="https://ctalebap.github.io/rozum-app/">
+<meta property="og:image" content="https://ctalebap.github.io/rozum-app/assets/share.png">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap bar">
+    <a class="brand" href="#top"><svg class="mark" viewBox="320 140 384 670" aria-hidden="true"><path d="M512 160v56M372 208l34 40M652 208l-34 40M444 360c12-40 36-65 68-85 32 20 56 45 68 85M470 674v-44c0-40-25-65-60-88-50-37-67-87-67-137 0-25 5-45 12-61 85-4 157 66 157 146v184M554 674v-44c0-40 25-65 60-88 50-37 67-87 67-137 0-25-5-45-12-61-85-4-157 66-157 146M428 462c47 20 84 60 84 113M596 462c-47 20-84 60-84 113M432 683h160M444 728h136M468 764c22 31 66 31 88 0"/></svg><span>Rozum</span></a>
+    <nav aria-label="Language"><span aria-current="page">English</span><a href="uk/" lang="uk" hreflang="uk">Українська</a></nav>
+</header>
+<main id="main" tabindex="-1">
+<div class="hero has-photo">
+  <div class="wrap intro">
+    <h1>Say the thought. Keep sitting.</h1>
+    <div>
+      <p class="lead">Rozum listens while you meditate and writes down what you say aloud, in English or Ukrainian. The screen can stay off, and your voice stays on your phone.</p>
+      <div class="actions"><a class="btn" href="#session">See an example session</a></div>
+      <p class="status">For Android 8.0 and newer. The first public release is being prepared.</p>
+    </div>
+  </div>
+  <img class="hero-photo" src="assets/hero.jpg" alt="A person meditating with closed eyes and speaking softly, with a phone beside them running Rozum" fetchpriority="high">
+</div>
+
+  <section class="session" id="session">
+    <div class="wrap session-top">
+      <h2>A 20-minute session, start to finish</h2>
+      <div>
+        <p>The line is time spent sitting, mostly in silence. Each sound wave is a thought said aloud. Choose one to read what Rozum wrote down.</p>
+        <button class="btn quiet-btn" id="play" type="button" data-play="Play it in 18 seconds" data-stop="Stop" hidden>Play it in 18 seconds</button>
+      </div>
+    </div>
+    <div class="wrap"><div class="track">
+      <div class="line" aria-hidden="true"></div>
+      <span class="silence" style="left:10.5%" aria-hidden="true">silence</span>
+      <span class="silence" style="left:31.8%" aria-hidden="true">silence</span>
+      <span class="silence" style="left:54.4%" aria-hidden="true">silence</span>
+      <span class="silence" style="left:76.75%" aria-hidden="true">silence</span>
+      <div class="head" aria-hidden="true"></div>
+      <p class="bell"><span><b>00:00</b> Opening bell</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 21.5h4M12 5V3"/></svg></p>
+      <div class="voices" role="tablist" aria-label="Thoughts in this example session">
+        <button type="button" role="tab" id="v0" aria-controls="t0" aria-selected="true" aria-label="04:12 Call Marta" data-at="21" style="left:21%"><svg viewBox="0 0 55 56" aria-hidden="true"><path d="M3 23v10M10 15v26M17 20v16M24 8v40M31 16v24M38 11v34M45 21v14M52 25v6"/></svg><b>04:12</b><span>Call Marta</span></button>
+        <button type="button" role="tab" id="v1" aria-controls="t1" aria-selected="false" aria-label="08:31 Open with the boat" data-at="42.6" style="left:42.6%"><svg viewBox="0 0 55 56" aria-hidden="true"><path d="M3 25v6M10 18v20M17 6v44M24 13v30M31 19v18M38 9v38M45 14v28M52 22v12"/></svg><b>08:31</b><span>Open with the boat</span></button>
+        <button type="button" role="tab" id="v2" aria-controls="t2" aria-selected="false" aria-label="13:14 Move the desk" data-at="66.2" style="left:66.2%"><svg viewBox="0 0 55 56" aria-hidden="true"><path d="M10 22v12M17 14v28M24 18v20M31 10v36M38 20v16M45 25v6"/></svg><b>13:14</b><span>Move the desk</span></button>
+        <button type="button" role="tab" id="v3" aria-controls="t3" aria-selected="false" aria-label="17:28 Decide on Tuesdays" data-at="87.3" style="left:87.3%"><svg viewBox="0 0 55 56" aria-hidden="true"><path d="M3 21v14M10 12v32M17 17v22M24 21v14M31 7v42M38 15v26M45 19v18M52 24v8"/></svg><b>17:28</b><span>Decide on Tuesdays</span></button>
+      </div>
+      <p class="bell last"><span><b>20:00</b> Closing bell</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 21.5h4M12 5V3"/></svg></p>
+    </div></div>
+    <div class="wrap spoken">
+      <p role="tabpanel" id="t0" aria-labelledby="v0" class="on"><b>Thought at 04:12</b>Call Marta before the weekend. Not about the project, just to ask how she is.</p>
+      <p role="tabpanel" id="t1" aria-labelledby="v1"><b>Thought at 08:31</b>The talk should open with the boat story. Everything else can hang off that.</p>
+      <p role="tabpanel" id="t2" aria-labelledby="v2"><b>Thought at 13:14</b>Move the desk to the window side.</p>
+      <p role="tabpanel" id="t3" aria-labelledby="v3"><b>Thought at 17:28</b>I keep saying yes on Mondays. Decide on Tuesdays instead.</p>
+      <p class="aside" id="quiet">Quiet. Nothing to write down.</p>
+      <p class="aside" id="end">The bell. Four thoughts are waiting for you.</p>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap split">
+      <img class="phone " src="assets/live.png" width="720" height="1600" loading="lazy" alt="Rozum during a session: a timer at 00:23 and the words “Listening silently, screen-off safe”">
+      <div>
+        <h2>Put the phone down. It knows when you speak.</h2>
+        <p>One tap starts the session. Turn the screen off and leave the phone nearby.</p>
+        <p>When you speak, Rozum starts a new thought. When you pause, it saves that thought and goes back to listening.</p>
+        <dl class="notes">
+        <div><dt>The bell has manners</dt><dd>Choose a closing bell from 2 minutes to 2 hours. If you are mid-sentence when time is up, it waits until you finish.</dd></div>
+        <div><dt>For a whisper or a noisy room</dt><dd>Three sensitivity levels, and you decide how long a pause ends a thought.</dd></div>
+        <div><dt>Music, if you like it</dt><dd>Optional background sound plays through headphones by default, so it stays out of your recordings.</dd></div>
+      </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="after">
+    <div class="wrap">
+      <div class="after-top">
+        <div>
+          <h2>Afterwards, your thoughts are already written.</h2>
+          <p>Each one has its own text, its own recording and the moment you said it. Listen back, correct a word, star what matters, or join two thoughts that belong together.</p>
+          <dl class="notes">
+        <div><dt>A word came out wrong?</dt><dd>Transcribe that thought again in a chosen language, or with a larger, more accurate speech model.</dd></div>
+        <div><dt>A thought was missed?</dt><dd>Rozum keeps a full recording of the session on your phone, so you can cut out the missing part. You can turn this off.</dd></div>
+        <div><dt>Ready to use it?</dt><dd>Search past sessions, share the audio, or copy your thoughts as a task list for Obsidian.</dd></div>
+      </dl>
+        </div>
+        <div class="pair"><img class="phone " src="assets/detail.png" width="720" height="1600" loading="lazy" alt="A finished session in Rozum with four written thoughts, each with its time and a play button"><img class="phone second" src="assets/sessions.png" width="720" height="1600" loading="lazy" alt="The list of past sessions in Rozum, with search and filters"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="private">
+    <div class="wrap">
+      <h2>What you say in meditation is nobody else’s business.</h2>
+      <div class="private-body">
+        <p class="big">Speech becomes text on the phone itself. Recordings and notes leave it only when you share them.</p>
+        <div>
+          <h3>Rozum goes online for two things</h3>
+          <dl class="notes">
+        <div><dt>Speech models</dt><dd>Downloaded once from Hugging Face. After that, transcription works offline.</dd></div>
+        <div><dt>Background music</dt><dd>Only if you look for music in the online library, Openverse.</dd></div>
+      </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="need">
+    <div class="wrap">
+      <h2>Before your first session</h2>
+      <dl class="facts">
+        <div><dt>Phone</dt><dd>Android 8.0 or newer.</dd></div>
+        <div><dt>Speech model</dt><dd>A one-time download. The recommended one is about 153 MB; a lighter one for older phones is about 99 MB. You can record before it arrives, and your thoughts are written down once it does.</dd></div>
+        <div><dt>Languages</dt><dd>Speech in English and Ukrainian, recognised automatically. The app’s menus are in English for now; Ukrainian is planned for the public release.</dd></div>
+        <div><dt>Long sessions</dt><dd>Some phones, Xiaomi among them, restrict apps while the screen is off. Rozum’s settings show how to allow long sessions.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="close">
+  <div class="wrap">
+    <svg class="mark-big" viewBox="320 140 384 670" aria-hidden="true"><path d="M512 160v56M372 208l34 40M652 208l-34 40M444 360c12-40 36-65 68-85 32 20 56 45 68 85M470 674v-44c0-40-25-65-60-88-50-37-67-87-67-137 0-25 5-45 12-61 85-4 157 66 157 146v184M554 674v-44c0-40 25-65 60-88 50-37 67-87 67-137 0-25-5-45-12-61-85-4-157 66-157 146M428 462c47 20 84 60 84 113M596 462c-47 20-84 60-84 113M432 683h160M444 728h136M468 764c22 31 66 31 88 0"/></svg>
+    <div>
+      <h2>Rozum means “mind” in Ukrainian.</h2>
+      <p>The first public Android release is being prepared.</p>
+      
+      <p class="fine"><a href="#top">Back to top</a><a href="uk/" lang="uk" hreflang="uk">Українська</a><span>App screens show example data.</span></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

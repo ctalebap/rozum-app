@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rozum: голосові нотатки для медитації</title>
+<meta name="description" content="Rozum слухає, поки ви медитуєте, і записує думки, які ви промовляєте вголос, українською чи англійською, на вашому Android-телефоні.">
+<meta name="theme-color" content="#8d9e8e">
+<link rel="canonical" href="https://ctalebap.github.io/rozum-app/uk/">
+<link rel="alternate" hreflang="en" href="https://ctalebap.github.io/rozum-app/">
+<link rel="alternate" hreflang="uk" href="https://ctalebap.github.io/rozum-app/uk/">
+<link rel="alternate" hreflang="x-default" href="https://ctalebap.github.io/rozum-app/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rozum: голосові нотатки для медитації">
+<meta property="og:description" content="Rozum слухає, поки ви медитуєте, і записує думки, які ви промовляєте вголос, українською чи англійською, на вашому Android-телефоні.">
+<meta property="og:url" content="https://ctalebap.github.io/rozum-app/uk/">
+<meta property="og:image" content="https://ctalebap.github.io/rozum-app/assets/share-uk.png">
+<meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/nunito-sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Перейти до вмісту</a>
+<header class="wrap bar">
+    <a class="brand" href="#top"><svg class="mark" viewBox="320 140 384 670" aria-hidden="true"><path d="M512 160v56M372 208l34 40M652 208l-34 40M444 360c12-40 36-65 68-85 32 20 56 45 68 85M470 674v-44c0-40-25-65-60-88-50-37-67-87-67-137 0-25 5-45 12-61 85-4 157 66 157 146v184M554 674v-44c0-40 25-65 60-88 50-37 67-87 67-137 0-25-5-45-12-61-85-4-157 66-157 146M428 462c47 20 84 60 84 113M596 462c-47 20-84 60-84 113M432 683h160M444 728h136M468 764c22 31 66 31 88 0"/></svg><span>Rozum</span></a>
+    <nav aria-label="Мова"><span aria-current="page">Українська</span><a href="../" lang="en" hreflang="en">English</a></nav>
+</header>
+<main id="main" tabindex="-1">
+<div class="hero has-photo">
+  <div class="wrap intro">
+    <h1>Промовте думку. Медитуйте далі.</h1>
+    <div>
+      <p class="lead">Rozum слухає, поки ви медитуєте, і записує текстом те, що ви кажете вголос, українською чи англійською. Екран може бути вимкнений, а ваш голос не залишає телефона.</p>
+      <div class="actions"><a class="btn" href="#session">Переглянути приклад сесії</a></div>
+      <p class="status">Для Android 8.0 і новіших версій. Перший публічний випуск готується.</p>
+    </div>
+  </div>
+  <img class="hero-photo" src="../assets/hero-uk.jpg" alt="Людина медитує із заплющеними очима й тихо говорить, поруч телефон із відкритим Rozum" fetchpriority="high">
+</div>
+
+  <section class="session" id="session">
+    <div class="wrap session-top">
+      <h2>20 хвилин медитації від початку до кінця</h2>
+      <div>
+        <p>Лінія показує час медитації, здебільшого в тиші. Кожна звукова хвиля — це думка, сказана вголос. Оберіть будь-яку, щоб прочитати, що записав Rozum.</p>
+        <button class="btn quiet-btn" id="play" type="button" data-play="Відтворити за 18 секунд" data-stop="Зупинити" hidden>Відтворити за 18 секунд</button>
+      </div>
+    </div>
+    <div class="wrap"><div class="track">
+      <div class="line" aria-hidden="true"></div>
+      <span class="silence" style="left:10.5%" aria-hidden="true">тиша</span>
+      <span class="silence" style="left:31.8%" aria-hidden="true">тиша</span>
+      <span class="silence" style="left:54.4%" aria-hidden="true">тиша</span>
+      <span class="silence" style="left:76.75%" aria-hidden="true">тиша</span>
+      <div class="head" aria-hidden="true"></div>
+      <p class="bell"><span><b>00:00</b> Початковий дзвін</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 21.5h4M12 5V3"/></svg></p>
+      <div class="voices" role="tablist" aria-label="Думки в цьому прикладі сесії">
+        <button type="button" role="tab" id="v0" aria-controls="t0" aria-selected="true" aria-label="04:12 Подзвонити Марті" data-at="21" style="left:21%"><svg viewBox="0 0 55 56" aria-hidden="true"><path d="M3 23v10M10 15v26M17 20v16M24 8v40M31 16v24M38 11v34M45 21v14M52 25v6"/></svg><b>04:12</b><span>Подзвонити Марті</span></button>
+        <button type="button" role="tab" id="v1" aria-controls="t1" aria-selected="false" aria-label="08:31 Історія про човен" data-at="42.6" style="left:42.6%"><svg viewBox="0 0 55 56" aria-hidden="true"><path d="M3 25v6M10 18v20M17 6v44M24 13v30M31 19v18M38 9v38M45 14v28M52 22v12"/></svg><b>08:31</b><span>Історія про човен</span></button>
+        <button type="button" role="tab" id="v2" aria-controls="t2" aria-selected="false" aria-label="13:14 Стіл до вікна" data-at="66.2" style="left:66.2%"><svg viewBox="0 0 55 56" aria-hidden="true"><path d="M10 22v12M17 14v28M24 18v20M31 10v36M38 20v16M45 25v6"/></svg><b>13:14</b><span>Стіл до вікна</span></button>
+        <button type="button" role="tab" id="v3" aria-controls="t3" aria-selected="false" aria-label="17:28 Краще у вівторок" data-at="87.3" style="left:87.3%"><svg viewBox="0 0 55 56" aria-hidden="true"><path d="M3 21v14M10 12v32M17 17v22M24 21v14M31 7v42M38 15v26M45 19v18M52 24v8"/></svg><b>17:28</b><span>Краще у вівторок</span></button>
+      </div>
+      <p class="bell last"><span><b>20:00</b> Кінцевий дзвін</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15zM10 21.5h4M12 5V3"/></svg></p>
+    </div></div>
+    <div class="wrap spoken">
+      <p role="tabpanel" id="t0" aria-labelledby="v0" class="on"><b>Думка о 04:12</b>Подзвонити Марті до вихідних. Не про проєкт, просто спитати, як вона.</p>
+      <p role="tabpanel" id="t1" aria-labelledby="v1"><b>Думка о 08:31</b>Почати виступ з історії про човен. Решта складеться навколо неї.</p>
+      <p role="tabpanel" id="t2" aria-labelledby="v2"><b>Думка о 13:14</b>Переставити стіл до вікна.</p>
+      <p role="tabpanel" id="t3" aria-labelledby="v3"><b>Думка о 17:28</b>У понеділок я на все погоджуюся. Краще вирішувати у вівторок.</p>
+      <p class="aside" id="quiet">Тиша. Записувати нічого.</p>
+      <p class="aside" id="end">Дзвін. На вас чекають чотири думки.</p>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap split">
+      <img class="phone " src="../assets/live.png" width="720" height="1600" loading="lazy" alt="Rozum під час сесії: таймер 00:23 і напис англійською «Listening silently, screen-off safe»">
+      <div>
+        <h2>Відкладіть телефон. Він почує, коли ви заговорите.</h2>
+        <p>Сесія починається одним дотиком. Вимкніть екран і залиште телефон поруч.</p>
+        <p>Коли ви говорите, Rozum починає нову думку. Коли замовкаєте, зберігає її та слухає далі.</p>
+        <dl class="notes">
+        <div><dt>Дзвін не перебиває</dt><dd>Оберіть час кінцевого дзвону: від 2 хвилин до 2 годин. Якщо ви саме говорите, він зачекає, доки ви закінчите.</dd></div>
+        <div><dt>Для шепоту й для гамірної кімнати</dt><dd>Є три рівні чутливості, а тривалість паузи, що завершує думку, визначаєте ви.</dd></div>
+        <div><dt>Музика, якщо хочеться</dt><dd>Фоновий звук типово грає лише в навушниках, тож не потрапляє в записи.</dd></div>
+      </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="after">
+    <div class="wrap">
+      <div class="after-top">
+        <div>
+          <h2>Після медитації думки вже записані.</h2>
+          <p>Кожна має свій текст, свій аудіозапис і час, коли ви її промовили. Прослухайте, виправте слово, позначте важливе зірочкою або об’єднайте дві думки в одну.</p>
+          <dl class="notes">
+        <div><dt>Слово розпізнано неправильно?</dt><dd>Розпізнайте цю думку ще раз: вкажіть мову або візьміть більшу, точнішу модель.</dd></div>
+        <div><dt>Якоїсь думки бракує?</dt><dd>Rozum зберігає на телефоні повний запис сесії, з якого можна вирізати пропущене. Цю функцію можна вимкнути.</dd></div>
+        <div><dt>Час скористатися?</dt><dd>Шукайте в минулих сесіях, діліться аудіо або копіюйте думки як список завдань для Obsidian.</dd></div>
+      </dl>
+        </div>
+        <div class="pair"><img class="phone " src="../assets/detail-uk.png" width="720" height="1600" loading="lazy" alt="Завершена сесія в Rozum: чотири записані думки українською, кожна з часом і кнопкою відтворення"><img class="phone second" src="../assets/sessions-uk.png" width="720" height="1600" loading="lazy" alt="Список минулих сесій у Rozum із пошуком і фільтрами"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="private">
+    <div class="wrap">
+      <h2>Сказане під час медитації належить лише вам.</h2>
+      <div class="private-body">
+        <p class="big">Мовлення перетворюється на текст просто на телефоні. Записи й нотатки залишають його, лише коли ви самі ними ділитеся.</p>
+        <div>
+          <h3>Інтернет потрібен для двох речей</h3>
+          <dl class="notes">
+        <div><dt>Моделі розпізнавання</dt><dd>Завантажуються один раз із Hugging Face. Далі розпізнавання працює без інтернету.</dd></div>
+        <div><dt>Фонова музика</dt><dd>Лише якщо ви шукаєте музику в онлайн-бібліотеці Openverse.</dd></div>
+      </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="need">
+    <div class="wrap">
+      <h2>Перед першою сесією</h2>
+      <dl class="facts">
+        <div><dt>Телефон</dt><dd>Android 8.0 або новіша версія.</dd></div>
+        <div><dt>Модель розпізнавання</dt><dd>Завантажується один раз. Рекомендована займає близько 153 МБ, легша для старіших телефонів — близько 99 МБ. Записувати можна ще до завантаження: текст з’явиться, щойно модель буде готова.</dd></div>
+        <div><dt>Мови</dt><dd>Розпізнає українську та англійську й визначає мову автоматично. Меню застосунку поки що англійською; українське планується до публічного випуску.</dd></div>
+        <div><dt>Довгі сесії</dt><dd>Деякі телефони, зокрема Xiaomi, обмежують роботу застосунків із вимкненим екраном. У налаштуваннях Rozum є підказка, як дозволити довгі сесії.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="close">
+  <div class="wrap">
+    <svg class="mark-big" viewBox="320 140 384 670" aria-hidden="true"><path d="M512 160v56M372 208l34 40M652 208l-34 40M444 360c12-40 36-65 68-85 32 20 56 45 68 85M470 674v-44c0-40-25-65-60-88-50-37-67-87-67-137 0-25 5-45 12-61 85-4 157 66 157 146v184M554 674v-44c0-40 25-65 60-88 50-37 67-87 67-137 0-25-5-45-12-61-85-4-157 66-157 146M428 462c47 20 84 60 84 113M596 462c-47 20-84 60-84 113M432 683h160M444 728h136M468 764c22 31 66 31 88 0"/></svg>
+    <div>
+      <h2>Розум. Місце, де з’являються думки.</h2>
+      <p>Перший публічний випуск для Android готується.</p>
+      
+      <p class="fine"><a href="#top">Нагору</a><a href="../" lang="en" hreflang="en">English</a><span>На екранах застосунку показано приклади даних.</span></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
