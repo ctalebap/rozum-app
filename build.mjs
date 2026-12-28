@@ -43,7 +43,7 @@ const en = {
   duringH: 'Put the phone down. It knows when you speak.',
   duringP: ['One tap starts the session. Turn the screen off and leave the phone nearby.', 'When you speak, Rozum starts a new thought. When you pause, it saves that thought and goes back to listening.'],
   during: [['The bell has manners', 'Choose a closing bell from 2 minutes to 2 hours. If you are mid-sentence when time is up, it waits until you finish.'], ['For a whisper or a noisy room', 'Three sensitivity levels, and you decide how long a pause ends a thought.'], ['Music, if you like it', 'Optional background sound plays through headphones by default, so it stays out of your recordings.']],
-  liveAlt: 'Rozum during a session: a timer at 00:23 and the words “Listening silently, screen-off safe”',
+  liveAlt: 'Rozum during a session: a timer at 00:20 and the words “Listening silently, screen-off safe”',
   afterH: 'Afterwards, your thoughts are already written.',
   afterP: 'Each one has its own text, its own recording and the moment you said it. Listen back, correct a word, star what matters, or join two thoughts that belong together.',
   detailAlt: 'A finished session in Rozum with four written thoughts, each with its time and a play button', listAlt: 'The list of past sessions in Rozum, with search and filters',
@@ -55,6 +55,7 @@ const en = {
   needH: 'Before your first session',
   need: [['Phone', 'Android 8.0 or newer.'], ['Speech model', 'A one-time download. The recommended one is about 153 MB; a lighter one for older phones is about 99 MB. You can record before it arrives, and your thoughts are written down once it does.'], ['Languages', 'Speech in English and Ukrainian, recognised automatically. The first public version will have menus in both languages.'], ['Long sessions', 'Some phones, Xiaomi among them, restrict apps while the screen is off. Rozum’s settings show how to allow long sessions.']],
   closeH: 'Rozum means “mind” in Ukrainian.', closeP: 'The first public Android release is being prepared.', closeReady: 'Sit down, speak up, and read it later.',
+  toLight: 'Show this screen in the light theme', toDark: 'Show this screen in the dark theme',
   shots: 'App screens show example data.', top: 'Back to top',
 };
 
@@ -88,13 +89,21 @@ const uk = {
   needH: 'Перед першою медитацією',
   need: [['Телефон', 'Android 8.0 або новіша версія.'], ['Модель розпізнавання', 'Завантажується один раз. Рекомендована займає близько 153 МБ, легша для старіших телефонів — близько 99 МБ. Записувати можна ще до завантаження: текст з’явиться, щойно модель буде готова.'], ['Мови', 'Розпізнає українську та англійську й визначає мову автоматично. У першій публічній версії меню буде українською та англійською.'], ['Тривалі медитації', 'Деякі телефони, зокрема Xiaomi, обмежують роботу застосунків із вимкненим екраном. У налаштуваннях Rozum є підказка, як уникнути переривання тривалих медитацій.']],
   closeH: 'Розум. Місце, де з’являються думки.', closeP: 'Готуємо першу публічну версію для Android.', closeReady: 'Сядьте, говоріть, а прочитаєте згодом.',
+  toLight: 'Показати цей екран у світлій темі', toDark: 'Показати цей екран у темній темі',
   shots: 'На екранах застосунку показано приклади даних.', top: 'Нагору',
 };
 
 const dl = (rows, cls) => `<dl class="${cls}">${rows.map(([t, d]) => `
         <div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}
       </dl>`;
-const phone = (t, file, alt, cls = '') => `<img class="phone ${cls}" src="${t.root}assets/${file}" width="720" height="1600" loading="lazy" alt="${alt}">`;
+const SUN = '<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0-9M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const MOON = '<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
+// Every screen has a dark file.png and a light file-light.png; the page starts light and site.js switches.
+const phone = (t, file, alt, cls = '') => {
+  const dark = `${t.root}assets/${file}`;
+  const light = dark.replace('.png', '-light.png');
+  return `<div class="shot${cls && ` ${cls}`}"><img class="phone" src="${light}" width="720" height="1600" loading="lazy" alt="${alt}"><button class="theme" type="button" data-dark="${dark}" data-to-light="${t.toLight}" data-to-dark="${t.toDark}" aria-label="${t.toDark}" title="${t.toDark}" hidden>${SUN}${MOON}</button></div>`;
+};
 const download = (t) => DOWNLOAD_URL ? `<a class="btn" href="${DOWNLOAD_URL}">${t.download}</a>` : '';
 
 const page = (t) => {

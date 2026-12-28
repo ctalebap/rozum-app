@@ -59,3 +59,29 @@ play.addEventListener('click', () => {
   stop();
   if (!lines.some((p) => p.classList.contains('on') && p.getAttribute('role'))) pick(tabs[0]);
 });
+
+// App screens: each button switches its own screen between the light and dark theme.
+document.querySelectorAll('.theme').forEach((button) => {
+  const shot = button.parentElement;
+  const light = shot.querySelector('.phone');
+  let dark;
+  const load = () => {
+    if (dark) return;
+    dark = light.cloneNode();
+    dark.classList.add('night');
+    dark.alt = '';
+    dark.loading = 'eager';
+    dark.src = button.dataset.dark;
+    light.after(dark);
+  };
+  // Fetch early, so the switch is instant by the time it is pressed.
+  button.addEventListener('pointerenter', load);
+  button.addEventListener('focus', load);
+  button.addEventListener('click', () => {
+    load();
+    const on = shot.classList.toggle('is-dark');
+    button.title = on ? button.dataset.toLight : button.dataset.toDark;
+    button.setAttribute('aria-label', button.title);
+  });
+  button.hidden = false;
+});
