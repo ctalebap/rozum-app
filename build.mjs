@@ -53,7 +53,7 @@ const en = {
   netH: 'Rozum goes online for two things',
   net: [['Speech models', 'Downloaded once from Hugging Face. After that, transcription works offline.'], ['Background music', 'Only if you look for music in the online library, Openverse.']],
   needH: 'Before your first session',
-  need: [['Phone', 'Android 8.0 or newer.'], ['Speech model', 'A one-time download. The recommended one is about 153 MB; a lighter one for older phones is about 99 MB. You can record before it arrives, and your thoughts are written down once it does.'], ['Languages', 'Speech in English and Ukrainian, recognised automatically. The app’s menus are in English for now; Ukrainian is planned for the public release.'], ['Long sessions', 'Some phones, Xiaomi among them, restrict apps while the screen is off. Rozum’s settings show how to allow long sessions.']],
+  need: [['Phone', 'Android 8.0 or newer.'], ['Speech model', 'A one-time download. The recommended one is about 153 MB; a lighter one for older phones is about 99 MB. You can record before it arrives, and your thoughts are written down once it does.'], ['Languages', 'Speech in English and Ukrainian, recognised automatically. The first public version will have menus in both languages.'], ['Long sessions', 'Some phones, Xiaomi among them, restrict apps while the screen is off. Rozum’s settings show how to allow long sessions.']],
   closeH: 'Rozum means “mind” in Ukrainian.', closeP: 'The first public Android release is being prepared.', closeReady: 'Sit down, speak up, and read it later.',
   shots: 'App screens show example data.', top: 'Back to top',
 };
@@ -71,12 +71,12 @@ const uk = {
   silence: 'тиша', shorts: ['Подзвонити Марті', 'Історія про човен', 'Стіл до вікна', 'Краще у вівторок'],
   heroAlt: 'Людина медитує із заплющеними очима й тихо говорить, поруч телефон із відкритим Rozum',
   stripLabel: 'Думки в цьому прикладі', bellStart: 'Дзвін на початку', bellEnd: 'Дзвін наприкінці', thoughtAt: 'Думка на',
-  quiet: 'Тиша. Записувати нічого.', end: 'Дзвін. На вас чекають чотири думки.',
+  quiet: 'Тиша. Не записувати нічого.', end: 'Дзвін. На вас чекають чотири думки.',
   thoughts: ['Подзвонити Марті до вихідних. Не про проєкт, просто спитати, як вона.', 'Почати виступ з історії про човен. Решта складеться навколо неї.', 'Переставити стіл до вікна.', 'У понеділок я на все погоджуюся. Краще вирішувати у вівторок.'],
   duringH: 'Відкладіть телефон. Він почує, коли ви заговорите.',
   duringP: ['Почніть медитацію одним дотиком. Вимкніть екран і залиште телефон поруч.', 'Коли ви говорите, Rozum починає записувати нову думку. Коли замовкаєте, зберігає її та слухає далі.'],
   during: [['Дзвін не перебиває', 'Виберіть тривалість медитації: від 2 хвилин до 2 годин. Якщо наприкінці ви саме говорите, дзвін зачекає, доки ви закінчите.'], ['Хоч пошепки, хоч серед гамору', 'Виберіть один із трьох рівнів чутливості й налаштуйте, скільки секунд тиші означатимуть кінець запису думки.'], ['Музика, якщо хочеться', 'За замовчуванням фонова музика звучить лише в навушниках, тож не потрапляє в записи.']],
-  liveAlt: 'Rozum під час медитації: таймер 00:23 і напис англійською «Listening silently, screen-off safe»',
+  liveAlt: 'Rozum під час медитації: таймер 00:20 і напис «Тихо слухаю, екран можна вимкнути»',
   afterH: 'Після медитації думки вже записані.',
   afterP: 'Кожна має свій текст, свій аудіозапис і час, коли ви її висловили. Прослухайте, виправте слово, позначте важливе зірочкою або об’єднайте дві думки в одну.',
   detailAlt: 'Завершена медитація в Rozum: чотири записані думки українською, кожна з часом і кнопкою відтворення', listAlt: 'Список попередніх медитацій у Rozum із пошуком і фільтрами',
@@ -171,7 +171,7 @@ const page = (t) => {
 
   <section class="dark">
     <div class="wrap split">
-      ${phone(t, 'live.png', t.liveAlt)}
+      ${phone(t, `live${suffix}.png`, t.liveAlt)}
       <div>
         <h2>${t.duringH}</h2>
         ${t.duringP.map((p) => `<p>${p}</p>`).join('\n        ')}
