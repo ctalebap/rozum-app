@@ -1,6 +1,7 @@
 // Generates index.html (English) and uk/index.html (Ukrainian).
 // Run `node build.mjs` after any text change, then commit the output.
-import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { writeFileSync, mkdirSync, existsSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 
 // Public address of the site. Change it if the repository or domain changes.
 const SITE = 'https://ctalebap.github.io/rozum-app/';
@@ -9,6 +10,8 @@ const DOWNLOAD_URL = '';
 // Hero photo: put assets/hero.jpg in place and rebuild. assets/hero-uk.jpg is optional.
 const has = (file) => existsSync(new URL(`assets/${file}`, import.meta.url));
 const heroPhoto = (t) => t.lang === 'uk' && has('hero-uk.jpg') ? 'hero-uk.jpg' : has('hero.jpg') ? 'hero.jpg' : '';
+// A new picture gets a new address, so returning visitors do not see the cached old one.
+const version = (file) => createHash('sha256').update(readFileSync(new URL(`assets/${file}`, import.meta.url))).digest('hex').slice(0, 8);
 
 // Position (%) in a 20-minute session, clip time, and a drawn voice shape.
 const VOICES = [
@@ -150,7 +153,7 @@ const page = (t) => {
       <p class="status">${DOWNLOAD_URL ? t.statusReady : t.status}</p>
     </div>
   </div>${photo ? `
-  <img class="hero-photo" src="${t.root}assets/${photo}" alt="${t.heroAlt}" fetchpriority="high">` : ''}
+  <img class="hero-photo" src="${t.root}assets/${photo}?v=${version(photo)}" alt="${t.heroAlt}" fetchpriority="high">` : ''}
 </div>
 
   <section class="session" id="session">
