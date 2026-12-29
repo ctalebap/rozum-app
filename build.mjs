@@ -1,4 +1,4 @@
-// Generates index.html (English) and uk/index.html (Ukrainian).
+// Generates index.html and privacy/index.html (English), and the same under uk/ (Ukrainian).
 // Run `node build.mjs` after any text change, then commit the output.
 import { writeFileSync, mkdirSync, existsSync, readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -59,7 +59,7 @@ const en = {
   need: [['Phone', 'Android 8.0 or newer.'], ['Speech model', 'A one-time download. The recommended one is about 153 MB; a lighter one for older phones is about 99 MB. You can cancel the download and continue it later. You can also record before it arrives, and your thoughts are written down once it does.'], ['Free space', 'At least 200 MB to start recording, plus room for the speech model. If the phone is almost full during a session, Rozum ends the session and saves it.'], ['Languages', 'Speech in English and Ukrainian, recognised automatically. The menus are in both languages too, and follow your phone’s language.'], ['Long sessions', 'Some phones, Xiaomi among them, restrict apps while the screen is off. Rozum’s settings show how to allow long sessions.']],
   closeH: 'Rozum means “mind” in Ukrainian.', closeP: 'The first public Android release is being prepared.', closeReady: 'Sit down, speak up, and read it later.',
   toLight: 'Show this screen in the light theme', toDark: 'Show this screen in the dark theme',
-  shots: 'App screens show example data.', top: 'Back to top',
+  shots: 'App screens show example data.', top: 'Back to top', privacy: 'Privacy',
 };
 
 const uk = {
@@ -93,7 +93,53 @@ const uk = {
   need: [['Телефон', 'Android 8.0 або новіша версія.'], ['Модель розпізнавання', 'Завантажується один раз. Рекомендована займає близько 153 МБ, легша для старіших телефонів — близько 99 МБ. Завантаження можна скасувати й продовжити згодом. Записувати можна ще до завантаження: текст з’явиться, щойно модель буде готова.'], ['Вільна пам’ять', 'Щонайменше 200 МБ, щоб почати запис, і додаткове місце для моделі розпізнавання. Якщо пам’ять телефона майже заповниться під час медитації, Rozum зупинить запис і збереже його.'], ['Мови', 'Розпізнає українську та англійську й визначає мову автоматично. Меню також доступне обома мовами: застосунок використовує мову телефона.'], ['Тривалі медитації', 'Деякі телефони, зокрема Xiaomi, обмежують роботу застосунків із вимкненим екраном. У налаштуваннях Rozum є підказка, як уникнути переривання тривалих медитацій.']],
   closeH: 'Розум. Місце, де з’являються думки.', closeP: 'Готуємо першу публічну версію для Android.', closeReady: 'Сядьте, говоріть, а прочитаєте згодом.',
   toLight: 'Показати цей екран у світлій темі', toDark: 'Показати цей екран у темній темі',
-  shots: 'На екранах застосунку показано приклади даних.', top: 'Нагору',
+  shots: 'На екранах застосунку показано приклади даних.', top: 'Нагору', privacy: 'Приватність',
+};
+
+// Privacy pages. Every statement describes what the app's code does: check them when the app changes.
+const ISSUES = 'https://github.com/ctalebap/rozum-app/issues';
+const HF = 'https://huggingface.co/privacy';
+const WP = 'https://wordpress.org/about/privacy/';
+const FREESOUND = 'https://freesound.org/help/privacy/';
+const PAGES = 'https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection';
+const link = (href, text) => `<a href="${href}">${text}</a>`;
+
+const enPrivacy = {
+  ...en, out: 'privacy/index.html', path: 'privacy/', root: '../', home: '../', other: { ...en.other, href: '../uk/privacy/' },
+  title: 'Privacy · Rozum', desc: 'What the Rozum app keeps on your phone, when it goes online and how to delete your recordings.',
+  h1: 'Privacy', lead: 'What you say during a session stays on your phone unless you share it. Rozum has no accounts, no ads and no analytics.',
+  updated: 'Last updated: 29 December 2026.', homeLabel: 'About Rozum',
+  sections: [
+    ['Microphone', ['Rozum uses the microphone only during a session that you start, and only if you allow it. The session keeps recording while the screen is off or another app is open. Android shows a notification during this time if you allow notifications.', '<strong>The closing bell does not stop the recording.</strong> Rozum listens until you press Stop, or until the phone is almost out of space. While a session is paused, the microphone is off.']],
+    ['What is kept on your phone', ['Rozum keeps the sound and the text of each thought. By default it also keeps a recording of the whole session, including the time between thoughts. You can turn the whole-session recording off in Settings.', 'Speech becomes text on the phone itself. Rozum does not send your recordings or text anywhere.']],
+    ['Sharing', ['Recordings and text leave Rozum only when you share or copy them. After that, the app or person that received them decides what happens to them.']],
+    ['Deleting', ['You can delete a thought, the audio of a session, or a whole session with its text. Settings can also delete whole-session recordings after 30 or 90 days, except in sessions marked with a star.', 'A deleted thought can still be heard in the recording of the whole session. To remove it completely, delete the session’s audio too.', 'If you shared the thoughts of a session as one audio file, a copy stays in Rozum’s temporary files. To remove it, clear the app’s cache in Android settings. Copies you sent to others are not affected by deleting.']],
+    ['Uninstalling and backups', ['Uninstalling Rozum deletes its recordings, text, settings and speech models from the phone. Share anything you want to keep first.', 'Rozum is excluded from Android’s cloud backup, so your sessions cannot be restored from there. When you move to a new phone, some manufacturers’ transfer tools may still copy app data directly between the phones.']],
+    ['Diagnostic log', ['Rozum keeps a technical log on the phone, up to about 1 MB. It contains the app version, when sessions started and ended, their length and internal numbers, the language and speech model used, downloads, errors and the technical details of crashes. Rozum does not write your recordings or the text of your thoughts to it.', 'The log is not sent automatically, even after a crash. It leaves the phone only if you choose “Share diagnostic log” in Settings. Deleting a session does not remove its entries from the log.']],
+    ['When Rozum goes online', [`<strong>Speech models</strong> come from Hugging Face when you choose to download one (${link(HF, 'its privacy policy')}).`, `<strong>Music search</strong> sends your search words to Openverse, a WordPress project (${link(WP, 'its privacy policy')}). Rozum keeps the results on the phone and reuses them for 30 days.`, `<strong>Music tracks</strong> come from the sites that host them, such as Freesound (${link(FREESOUND, 'its privacy policy')}), when you download one.`, 'Like any website, these services see your IP address, the time and what was requested. Rozum does not send them your recordings, text or name. Links in the app open in your browser.']],
+    ['No accounts, ads or analytics', ['Rozum has no sign-in, advertising, usage statistics or automatic crash reports. The app does not send its developer any data.']],
+    ['This website', [`This site has no cookies or trackers and loads nothing from other sites. It is hosted by GitHub Pages, which logs visitors’ IP addresses for security (${link(PAGES, 'GitHub’s explanation')}).`]],
+    ['Questions', [`Ask on ${link(ISSUES, 'the project’s issues page on GitHub')}. It needs a GitHub account and everyone can read it, so please leave out anything private, including recordings and logs you have not checked.`]],
+  ],
+};
+
+const ukPrivacy = {
+  ...uk, out: 'uk/privacy/index.html', path: 'uk/privacy/', root: '../../', home: '../', other: { ...uk.other, href: '../../privacy/' },
+  title: 'Приватність · Rozum', desc: 'Що застосунок Rozum зберігає на телефоні, коли він виходить в інтернет і як видалити записи.',
+  h1: 'Приватність', lead: 'Сказане під час медитації залишається на вашому телефоні, доки ви самі цим не поділитеся. У Rozum немає облікових записів, реклами й аналітики.',
+  updated: 'Оновлено 29 грудня 2026 року.', homeLabel: 'Про Rozum',
+  sections: [
+    ['Мікрофон', ['Rozum використовує мікрофон лише під час сесії, яку ви почали, і лише з вашого дозволу. Запис триває, навіть якщо екран вимкнено або відкрито інший застосунок. Якщо ви дозволили сповіщення, Android весь цей час показує сповіщення про запис.', '<strong>Дзвін наприкінці не зупиняє запис.</strong> Rozum слухає, доки ви не натиснете «Зупинити» або доки в телефоні майже не закінчиться місце. Під час паузи мікрофон вимкнено.']],
+    ['Що зберігається на телефоні', ['Rozum зберігає звук і текст кожної думки. За замовчуванням він також зберігає повний запис сесії разом із проміжками між думками. Повний запис можна вимкнути в налаштуваннях.', 'Мовлення перетворюється на текст на самому телефоні. Rozum нікуди не надсилає ваші записи й текст.']],
+    ['Поширення', ['Записи й текст залишають Rozum, лише коли ви ними ділитеся або копіюєте їх. Що буде з ними далі, залежить від застосунку чи людини, які їх отримали.']],
+    ['Видалення', ['Можна видалити окрему думку, аудіо сесії або всю сесію разом із текстом. У налаштуваннях також можна ввімкнути видалення повних записів через 30 або 90 днів, крім сесій, позначених зіркою.', 'Видалену думку все ще можна почути в повному записі сесії. Щоб прибрати її остаточно, видаліть також аудіо сесії.', 'Якщо ви ділилися думками сесії як одним аудіофайлом, його копія залишається в тимчасових файлах Rozum. Щоб її прибрати, очистьте кеш застосунку в налаштуваннях Android. На копії, які ви комусь надіслали, видалення не впливає.']],
+    ['Видалення застосунку й резервні копії', ['Разом із Rozum з телефона видаляються його записи, текст, налаштування й моделі розпізнавання. Спершу поділіться тим, що хочете зберегти.', 'Rozum не потрапляє до хмарної резервної копії Android, тому відновити сесії звідти не можна. Під час переходу на новий телефон інструменти деяких виробників усе ж можуть скопіювати дані застосунків безпосередньо з телефона на телефон.']],
+    ['Журнал діагностики', ['Rozum веде на телефоні технічний журнал обсягом приблизно до 1 МБ. У ньому є версія застосунку, час початку й завершення сесій, їхня тривалість і внутрішні номери, мова та модель розпізнавання, завантаження, помилки й технічні подробиці збоїв. Rozum не записує туди ваше аудіо чи текст думок.', 'Журнал не надсилається автоматично, навіть після збою. Він залишає телефон, лише якщо ви виберете «Поділитися журналом діагностики» в налаштуваннях. Після видалення сесії записи про неї в журналі залишаються.']],
+    ['Коли Rozum виходить в інтернет', [`<strong>Моделі розпізнавання</strong> надходять із Hugging Face, коли ви вирішите їх завантажити (${link(HF, 'політика приватності')}).`, `<strong>Пошук музики</strong> надсилає слова вашого запиту до Openverse, проєкту WordPress (${link(WP, 'політика приватності')}). Результати зберігаються на телефоні й використовуються повторно протягом 30 днів.`, `<strong>Музичні треки</strong> надходять із сайтів, де вони розміщені, наприклад Freesound (${link(FREESOUND, 'політика приватності')}), коли ви їх завантажуєте.`, 'Як і будь-який сайт, ці сервіси бачать вашу IP-адресу, час і те, що саме запитано. Rozum не надсилає їм ваших записів, тексту чи імені. Посилання із застосунку відкриваються в браузері.']],
+    ['Без облікових записів, реклами й аналітики', ['У Rozum немає входу, реклами, статистики використання й автоматичних звітів про збої. Застосунок не надсилає розробнику жодних даних.']],
+    ['Цей сайт', [`На сайті немає файлів cookie й трекерів, і він нічого не завантажує з інших сайтів. Його розміщено на GitHub Pages: цей сервіс записує IP-адреси відвідувачів з міркувань безпеки (${link(PAGES, 'пояснення GitHub')}).`]],
+    ['Запитання', [`Пишіть на ${link(ISSUES, 'сторінці звернень проєкту на GitHub')}. Для цього потрібен обліковий запис GitHub, а звернення бачать усі, тому не додавайте нічого особистого, зокрема записів і неперевірених журналів.`]],
+  ],
 };
 
 const dl = (rows, cls) => `<dl class="${cls}">${rows.map(([t, d]) => `
@@ -109,10 +155,11 @@ const phone = (t, file, alt, cls = '') => {
 };
 const download = (t) => DOWNLOAD_URL ? `<a class="btn" href="${DOWNLOAD_URL}">${t.download}</a>` : '';
 
-const page = (t) => {
-  const url = SITE + (t.lang === 'uk' ? 'uk/' : '');
+// Everything above <main>, the same on every page.
+const top = (t) => {
+  const url = SITE + (t.path ?? (t.lang === 'uk' ? 'uk/' : ''));
+  const sub = t.path ? 'privacy/' : '';
   const suffix = t.lang === 'uk' ? '-uk' : '';
-  const photo = heroPhoto(t);
   return `<!DOCTYPE html>
 <html lang="${t.lang}">
 <head>
@@ -122,9 +169,9 @@ const page = (t) => {
 <meta name="description" content="${t.desc}">
 <meta name="theme-color" content="#8d9e8e">
 <link rel="canonical" href="${url}">
-<link rel="alternate" hreflang="en" href="${SITE}">
-<link rel="alternate" hreflang="uk" href="${SITE}uk/">
-<link rel="alternate" hreflang="x-default" href="${SITE}">
+<link rel="alternate" hreflang="en" href="${SITE}${sub}">
+<link rel="alternate" hreflang="uk" href="${SITE}uk/${sub}">
+<link rel="alternate" hreflang="x-default" href="${SITE}${sub}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${t.title}">
 <meta property="og:description" content="${t.desc}">
@@ -134,16 +181,22 @@ const page = (t) => {
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${t.root}assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="${t.root}assets/nunito-sans-${t.lang === 'uk' ? 'cyrillic' : 'latin'}.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${t.root}assets/site.css">
-<script src="${t.root}assets/site.js" defer></script>
+<link rel="stylesheet" href="${t.root}assets/site.css">${t.path ? '' : `
+<script src="${t.root}assets/site.js" defer></script>`}
 </head>
 <body id="top">
 <a class="skip" href="#main">${t.skip}</a>
 <header class="wrap bar">
-    <a class="brand" href="#top">${mark('mark')}<span>Rozum</span></a>
+    <a class="brand" href="${t.home || '#top'}">${mark('mark')}<span>Rozum</span></a>
     <nav aria-label="${t.langNav}"><span aria-current="page">${t.self}</span><a href="${t.other.href}" lang="${t.other.lang}" hreflang="${t.other.lang}">${t.other.label}</a></nav>
 </header>
-<main id="main" tabindex="-1">
+`;
+};
+
+const page = (t) => {
+  const suffix = t.lang === 'uk' ? '-uk' : '';
+  const photo = heroPhoto(t);
+  return `${top(t)}<main id="main" tabindex="-1">
 <div class="hero${photo ? ' has-photo' : ''}">
   <div class="wrap intro">
     <h1>${t.h1}</h1>
@@ -233,7 +286,7 @@ const page = (t) => {
       <h2>${t.closeH}</h2>
       <p>${DOWNLOAD_URL ? t.closeReady : t.closeP}</p>
       ${download(t)}
-      <p class="fine"><a href="#top">${t.top}</a><a href="${t.other.href}" lang="${t.other.lang}" hreflang="${t.other.lang}">${t.other.label}</a><span>${t.shots}</span></p>
+      <p class="fine"><a href="#top">${t.top}</a><a href="privacy/">${t.privacy}</a><a href="${t.other.href}" lang="${t.other.lang}" hreflang="${t.other.lang}">${t.other.label}</a><span>${t.shots}</span></p>
     </div>
   </div>
 </footer>
@@ -242,8 +295,27 @@ const page = (t) => {
 `;
 };
 
-mkdirSync(new URL('uk/', import.meta.url), { recursive: true });
+const privacyPage = (t) => `${top(t)}<main id="main" tabindex="-1" class="policy">
+  <div class="wrap">
+    <h1>${t.h1}</h1>
+    <p class="lead">${t.lead}</p>
+    <p>${t.updated}</p>
+${t.sections.map(([title, paragraphs]) => `    <section>
+      <h2>${title}</h2>
+      <div>${paragraphs.map((p) => `
+        <p>${p}</p>`).join('')}
+      </div>
+    </section>`).join('\n')}
+    <p class="fine"><a href="${t.home}">${t.homeLabel}</a><a href="${t.other.href}" lang="${t.other.lang}" hreflang="${t.other.lang}">${t.other.label}</a></p>
+  </div>
+</main>
+</body>
+</html>
+`;
+
+for (const dir of ['privacy/', 'uk/privacy/']) mkdirSync(new URL(dir, import.meta.url), { recursive: true });
 for (const t of [en, uk]) writeFileSync(new URL(t.out, import.meta.url), page(t));
+for (const t of [enPrivacy, ukPrivacy]) writeFileSync(new URL(t.out, import.meta.url), privacyPage(t));
 writeFileSync(new URL('assets/icon.svg', import.meta.url),
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="220" fill="#8d9e8e"/><g transform="translate(-102 -64) scale(1.2)" fill="none" stroke="#f7ecdd" stroke-width="30" stroke-linecap="round" stroke-linejoin="round">${MARK}</g></svg>\n`);
-console.log('Built index.html and uk/index.html');
+console.log('Built the home and privacy pages in English and Ukrainian');
