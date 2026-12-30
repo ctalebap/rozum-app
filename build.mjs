@@ -6,7 +6,8 @@ import { createHash } from 'node:crypto';
 // Public address of the site. Change it if the repository or domain changes.
 const SITE = 'https://ctalebap.github.io/rozum-app/';
 // Link to the APK or store page. While empty, the site says the release is being prepared.
-const DOWNLOAD_URL = '';
+const DOWNLOAD_URL = 'https://github.com/ctalebap/rozum-app/releases/latest/download/rozum.apk';
+const RELEASES_URL = 'https://github.com/ctalebap/rozum-app/releases';
 // Hero photo: put assets/hero.jpg in place and rebuild. assets/hero-uk.jpg is optional.
 const has = (file) => existsSync(new URL(`assets/${file}`, import.meta.url));
 const heroPhoto = (t) => t.lang === 'uk' && has('hero-uk.jpg') ? 'hero-uk.jpg' : has('hero.jpg') ? 'hero.jpg' : '';
@@ -57,6 +58,8 @@ const en = {
   net: [['Speech models', 'Downloaded once from Hugging Face. After that, transcription works offline.'], ['Background music', 'Only if you search the online library Openverse or download a track. Tracks come from the sites that host them, such as Freesound.']],
   needH: 'Before your first session',
   need: [['Phone', 'Android 8.0 or newer.'], ['Speech model', 'A one-time download. The recommended one is about 153 MB; a lighter one for older phones is about 99 MB. You can cancel the download and continue it later. You can also record before it arrives, and your thoughts are written down once it does.'], ['Free space', 'At least 200 MB to start recording, plus room for the speech model. If the phone is almost full during a session, Rozum ends the session and saves it.'], ['Languages', 'Speech in English and Ukrainian, recognised automatically. The menus are in both languages too, and follow your phone’s language.'], ['Long sessions', 'Some phones, Xiaomi among them, restrict apps while the screen is off. Rozum’s settings show how to allow long sessions.']],
+  installH: 'Installing Rozum',
+  install: [['Download', 'Open this page on your phone and tap the download button. The file is about 140 MB, because it works on every type of Android phone.'], ['Allow the install', 'Open the downloaded file. Rozum is not on Google Play, so Android asks whether your browser may install apps. Allow it, then go back and tap Install. You can turn this off again afterwards.'], ['If Android warns you', 'Play Protect may say that it does not know the app. In some countries Android also checks whether the developer is registered with Google, and may refuse to install the app.'], ['Updates', `Rozum does not update by itself. Download the new version here and install it over the old one. Do not uninstall Rozum first: that deletes your recordings. <a href="${RELEASES_URL}">All versions and checksums</a>`]],
   closeH: 'Rozum means “mind” in Ukrainian.', closeP: 'The first public Android release is being prepared.', closeReady: 'Sit down, speak up, and read it later.',
   toLight: 'Show this screen in the light theme', toDark: 'Show this screen in the dark theme',
   shots: 'App screens show example data.', top: 'Back to top', privacy: 'Privacy',
@@ -91,6 +94,8 @@ const uk = {
   net: [['Моделі розпізнавання', 'Завантажуються один раз із Hugging Face. Далі розпізнавання працює без інтернету.'], ['Фонова музика', 'Лише якщо ви шукаєте музику в онлайн-бібліотеці Openverse або завантажуєте трек. Самі треки надходять із сайтів, де вони розміщені, наприклад Freesound.']],
   needH: 'Перед першою медитацією',
   need: [['Телефон', 'Android 8.0 або новіша версія.'], ['Модель розпізнавання', 'Завантажується один раз. Рекомендована займає близько 153 МБ, легша для старіших телефонів — близько 99 МБ. Завантаження можна скасувати й продовжити згодом. Записувати можна ще до завантаження: текст з’явиться, щойно модель буде готова.'], ['Вільна пам’ять', 'Щонайменше 200 МБ, щоб почати запис, і додаткове місце для моделі розпізнавання. Якщо пам’ять телефона майже заповниться під час медитації, Rozum зупинить запис і збереже його.'], ['Мови', 'Розпізнає українську та англійську й визначає мову автоматично. Меню також доступне обома мовами: застосунок використовує мову телефона.'], ['Тривалі медитації', 'Деякі телефони, зокрема Xiaomi, обмежують роботу застосунків із вимкненим екраном. У налаштуваннях Rozum є підказка, як уникнути переривання тривалих медитацій.']],
+  installH: 'Як установити Rozum',
+  install: [['Завантаження', 'Відкрийте цю сторінку на телефоні й натисніть кнопку завантаження. Файл важить приблизно 140 МБ, бо підходить для всіх типів телефонів Android.'], ['Дозвіл на встановлення', 'Відкрийте завантажений файл. Rozum немає в Google Play, тому Android запитає, чи може браузер установлювати застосунки. Дозвольте, поверніться назад і натисніть «Установити». Потім цей дозвіл можна вимкнути.'], ['Якщо Android попереджає', 'Play Protect може повідомити, що не знає цього застосунку. У деяких країнах Android також перевіряє, чи зареєстрований розробник у Google, і може не дозволити встановлення.'], ['Оновлення', `Rozum не оновлюється сам. Завантажте тут нову версію й установіть її поверх старої. Не видаляйте Rozum перед цим: разом із ним зникнуть ваші записи. <a href="${RELEASES_URL}">Усі версії та контрольні суми</a>`]],
   closeH: 'Розум. Місце, де з’являються думки.', closeP: 'Готуємо першу публічну версію для Android.', closeReady: 'Сядьте, говоріть, а прочитаєте згодом.',
   toLight: 'Показати цей екран у світлій темі', toDark: 'Показати цей екран у темній темі',
   shots: 'На екранах застосунку показано приклади даних.', top: 'Нагору', privacy: 'Приватність',
@@ -277,7 +282,14 @@ const page = (t) => {
       ${dl(t.need, 'facts')}
     </div>
   </section>
-</main>
+${DOWNLOAD_URL ? `
+  <section class="need" id="install">
+    <div class="wrap">
+      <h2>${t.installH}</h2>
+      ${dl(t.install, 'facts')}
+    </div>
+  </section>
+` : ''}</main>
 
 <footer class="close">
   <div class="wrap">
